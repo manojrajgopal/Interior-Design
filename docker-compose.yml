@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    container_name: interior_design_backend
+    ports:
+      - "8010:8010"
+    volumes:
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SERVER_LOAD_MODELS_DONE=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
